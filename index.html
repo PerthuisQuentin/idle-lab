@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Idle Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00d9ff;
+        }
+
+        .stats {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #0f3460;
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #00d9ff;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: scale(1.02);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #message-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #additive-bonus-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        #multiplicative-bonus-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a1a2e;
+        }
+
+        .bonus-info {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 5px;
+            padding: 8px 12px;
+            background: #16213e;
+            border-radius: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mini Idle Game</h1>
+
+    <div class="stats">
+        <div class="stat">
+            <span>Messages</span>
+            <span class="stat-value" id="messages-count">0</span>
+        </div>
+        <div class="stat">
+            <span>XP</span>
+            <span class="stat-value" id="xp-count">0</span>
+        </div>
+        <div class="stat">
+            <span>XP par message</span>
+            <span class="stat-value" id="xp-per-message">10</span>
+        </div>
+        <div class="stat">
+            <span>Bonus additifs</span>
+            <span class="stat-value" id="additive-bonus-count">0</span>
+        </div>
+        <div class="stat">
+            <span>Bonus multiplicatifs</span>
+            <span class="stat-value" id="multiplicative-bonus-count">0</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="message-btn">+1 Message</button>
+        <button id="message-100-btn"
+            style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); color: white;">+100 Messages
+            (test)</button>
+
+        <button id="additive-bonus-btn">
+            Bonus Additif (<span id="additive-bonus-value">+1</span> XP/msg) — Coût: <span
+                id="additive-cost">2000</span> XP
+        </button>
+        <div class="bonus-info">Total: <span id="additive-total">+0</span> XP/msg | Gain: <span
+                id="additive-income-gain">+1</span> XP/msg | Rentable en <span id="additive-profit">-</span> msgs</div>
+
+        <button id="multiplicative-bonus-btn">
+            Bonus Multiplicatif (×1.1) — Coût: <span id="multiplicative-cost">10000</span> XP
+        </button>
+        <div class="bonus-info">Total: <span id="multiplicative-total">×1.00</span> | Gain: <span
+                id="multiplicative-income-gain">+1</span> XP/msg | Rentable en <span id="multiplicative-profit">-</span>
+            msgs</div>
+    </div>
+
+    <script type="module" src="index.js"></script>
+</body>
+
+</html>
